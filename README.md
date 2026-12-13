@@ -1,3 +1,8 @@
+## Tampilan Aplikasi
+
+![Halaman Utama MoneyMate](assets/images/moneymate-home.png)
+
+
 # MoneyMate
 
 **Aplikasi Pencatatan Pengeluaran Uang Mahasiswa Berbasis Web**
