@@ -1,0 +1,13 @@
+# File sementara SQLite (WAL dan shared memory)
+database/*.sqlite-wal
+database/*.sqlite-shm
+
+# File sistem dan editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# File database utama sengaja TIDAK diabaikan agar ikut ke ZIP/GitHub.
+!database/moneymate.sqlite

@@ -1,0 +1,86 @@
+/* Tema utama MoneyMate: biru dan putih */
+:root {
+    --mm-blue: #1d4ed8;
+    --mm-blue-dark: #1e40af;
+    --mm-blue-soft: #eff4ff;
+}
+
+body {
+    background-color: var(--mm-blue-soft);
+    color: #1f2937;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.app-header .navbar-brand {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--mm-blue-dark);
+}
+
+.brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--mm-blue);
+    color: #fff;
+}
+
+.app-header .navbar {
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.form-card {
+    border-radius: 16px;
+}
+
+.form-label {
+    font-weight: 600;
+    font-size: 0.925rem;
+}
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--mm-blue);
+    box-shadow: 0 0 0 0.2rem rgba(29, 78, 216, 0.15);
+}
+
+.btn-primary {
+    background-color: var(--mm-blue);
+    border-color: var(--mm-blue);
+    border-radius: 10px;
+    font-weight: 600;
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--mm-blue-dark);
+    border-color: var(--mm-blue-dark);
+}
+
+.alert {
+    border-radius: 12px;
+}
+
+@media (max-width: 576px) {
+    .card-body {
+        padding: 1.25rem !important;
+    }
+}
