@@ -2,9 +2,10 @@
 /**
  * Header tampilan MoneyMate.
  *
- * Variabel opsional: $pageTitle
+ * Variabel opsional: $pageTitle, $activeNav ('tambah' | 'riwayat' | 'ringkasan')
  */
 $pageTitle = $pageTitle ?? 'MoneyMate - Catat Pengeluaran';
+$activeNav = $activeNav ?? '';
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -18,7 +19,7 @@ $pageTitle = $pageTitle ?? 'MoneyMate - Catat Pengeluaran';
 </head>
 <body>
 <header class="app-header shadow-sm">
-    <nav class="navbar navbar-expand bg-white">
+    <nav class="navbar navbar-expand-lg bg-white">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2" href="index.php">
                 <span class="brand-icon" aria-hidden="true">
@@ -28,7 +29,32 @@ $pageTitle = $pageTitle ?? 'MoneyMate - Catat Pengeluaran';
                 </span>
                 <span>Money<span class="text-primary">Mate</span></span>
             </a>
-            <span class="badge text-bg-light border d-none d-sm-inline">Catat Pengeluaran</span>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navUtama"
+                    aria-controls="navUtama" aria-expanded="false" aria-label="Buka menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navUtama">
+                <ul class="navbar-nav ms-auto gap-lg-2 pt-2 pt-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link <?= $activeNav === 'tambah' ? 'active fw-semibold' : '' ?>"
+                           <?= $activeNav === 'tambah' ? 'aria-current="page"' : '' ?> href="index.php">
+                            Tambah Pengeluaran
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?= $activeNav === 'riwayat' ? 'active fw-semibold' : '' ?>"
+                           <?= $activeNav === 'riwayat' ? 'aria-current="page"' : '' ?> href="riwayat.php">
+                            Riwayat Pengeluaran
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?= $activeNav === 'ringkasan' ? 'active fw-semibold' : '' ?>"
+                           <?= $activeNav === 'ringkasan' ? 'aria-current="page"' : '' ?> href="ringkasan.php">
+                            Ringkasan Pengeluaran
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </div>
     </nav>
 </header>

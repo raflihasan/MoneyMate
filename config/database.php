@@ -66,6 +66,47 @@ function getDatabase(): PDO
     return $pdo;
 }
 
+// Batas minimum jumlah pengeluaran yang berlaku untuk Tambah dan Edit.
+const JUMLAH_MINIMAL = 1000;
+
+/**
+ * Format angka menjadi Rupiah, misalnya 25000 -> Rp25.000.
+ * Dua angka desimal ditampilkan hanya jika ada pecahan.
+ */
+function formatRupiah(float $angka): string
+{
+    $desimal = (floor($angka) == $angka) ? 0 : 2;
+    return 'Rp' . number_format($angka, $desimal, ',', '.');
+}
+
+/**
+ * Format tanggal YYYY-MM-DD menjadi DD-MM-YYYY.
+ */
+function formatTanggal(string $tanggal): string
+{
+    $waktu = strtotime($tanggal);
+    return $waktu ? date('d-m-Y', $waktu) : $tanggal;
+}
+
+/**
+ * Format bulan YYYY-MM menjadi nama bulan Indonesia, misalnya 2026-12 -> Desember 2026.
+ */
+function formatBulan(string $bulan): string
+{
+    $namaBulan = [
+        1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April',
+        5 => 'Mei', 6 => 'Juni', 7 => 'Juli', 8 => 'Agustus',
+        9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Desember',
+    ];
+
+    $bagian = explode('-', $bulan);
+    if (count($bagian) !== 2 || !isset($namaBulan[(int) $bagian[1]])) {
+        return $bulan;
+    }
+
+    return $namaBulan[(int) $bagian[1]] . ' ' . $bagian[0];
+}
+
 /**
  * Daftar kategori yang diperbolehkan.
  *
@@ -81,4 +122,67 @@ function kategoriPengeluaran(): array
         'Hiburan'             => 'Hiburan',
         'Lainnya'             => 'Lainnya',
     ];
+}
+
+/**
+ * Validasi input pengeluaran. Dipakai bersama oleh simpan.php (Tambah)
+ * dan update.php (Edit) agar aturan validasinya sama persis.
+ *
+ * @param array<string, mixed> $input Data mentah dari $_POST
+ * @return array{data: array<string, string>, errors: array<int, string>}
+ */
+function validasiPengeluaran(array $input): array
+{
+    $kategoriList = kategoriPengeluaran();
+
+    $data = [
+        'nama_pengeluaran'    => trim((string) ($input['nama_pengeluaran'] ?? '')),
+        'kategori'            => trim((string) ($input['kategori'] ?? '')),
+        'jumlah'              => trim((string) ($input['jumlah'] ?? '')),
+        'tanggal_pengeluaran' => trim((string) ($input['tanggal_pengeluaran'] ?? '')),
+        'catatan'             => trim((string) ($input['catatan'] ?? '')),
+    ];
+
+    $errors = [];
+
+    // 1. Nama pengeluaran wajib diisi.
+    if ($data['nama_pengeluaran'] === '') {
+        $errors[] = 'Nama pengeluaran wajib diisi.';
+    } elseif (mb_strlen($data['nama_pengeluaran']) > 150) {
+        $errors[] = 'Nama pengeluaran maksimal 150 karakter.';
+    }
+
+    // 2. Kategori harus salah satu pilihan yang tersedia.
+    if ($data['kategori'] === '') {
+        $errors[] = 'Kategori pengeluaran wajib dipilih.';
+    } elseif (!array_key_exists($data['kategori'], $kategoriList)) {
+        $errors[] = 'Kategori pengeluaran tidak valid.';
+    }
+
+    // 3. Jumlah harus angka dan minimal Rp1.000.
+    if ($data['jumlah'] === '') {
+        $errors[] = 'Jumlah pengeluaran wajib diisi.';
+    } elseif (!is_numeric($data['jumlah']) || !is_finite((float) $data['jumlah'])) {
+        $errors[] = 'Jumlah pengeluaran harus berupa angka.';
+    } elseif ((float) $data['jumlah'] < JUMLAH_MINIMAL) {
+        $errors[] = 'Jumlah pengeluaran minimal Rp1.000.';
+    }
+
+    // 4. Tanggal harus ada dan valid dengan format YYYY-MM-DD.
+    if ($data['tanggal_pengeluaran'] === '') {
+        $errors[] = 'Tanggal pengeluaran wajib diisi.';
+    } else {
+        $date = DateTime::createFromFormat('Y-m-d', $data['tanggal_pengeluaran']);
+        $validDate = $date && $date->format('Y-m-d') === $data['tanggal_pengeluaran'];
+        if (!$validDate) {
+            $errors[] = 'Tanggal pengeluaran tidak valid. Gunakan format YYYY-MM-DD.';
+        }
+    }
+
+    // 5. Catatan opsional, batasi panjang agar aman.
+    if (mb_strlen($data['catatan']) > 500) {
+        $errors[] = 'Catatan tambahan maksimal 500 karakter.';
+    }
+
+    return ['data' => $data, 'errors' => $errors];
 }

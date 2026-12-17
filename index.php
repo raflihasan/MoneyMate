@@ -26,6 +26,7 @@ $form = [
 ];
 
 $pageTitle = 'MoneyMate - Catat Pengeluaran';
+$activeNav = 'tambah';
 require __DIR__ . '/includes/header.php';
 ?>
 <div class="container">
@@ -46,12 +47,13 @@ require __DIR__ . '/includes/header.php';
                     <ul class="list-unstyled small mb-0">
                         <li><strong>Nama:</strong> <?= htmlspecialchars($success['nama_pengeluaran'], ENT_QUOTES, 'UTF-8') ?></li>
                         <li><strong>Kategori:</strong> <?= htmlspecialchars($success['kategori'], ENT_QUOTES, 'UTF-8') ?></li>
-                        <li><strong>Jumlah:</strong> Rp <?= htmlspecialchars(number_format((float) $success['jumlah'], 0, ',', '.'), ENT_QUOTES, 'UTF-8') ?></li>
-                        <li><strong>Tanggal:</strong> <?= htmlspecialchars(date('d-m-Y', strtotime($success['tanggal_pengeluaran'])), ENT_QUOTES, 'UTF-8') ?></li>
+                        <li><strong>Jumlah:</strong> <?= htmlspecialchars(formatRupiah((float) $success['jumlah']), ENT_QUOTES, 'UTF-8') ?></li>
+                        <li><strong>Tanggal:</strong> <?= htmlspecialchars(formatTanggal($success['tanggal_pengeluaran']), ENT_QUOTES, 'UTF-8') ?></li>
                         <?php if ($success['catatan'] !== ''): ?>
                             <li><strong>Catatan:</strong> <?= htmlspecialchars($success['catatan'], ENT_QUOTES, 'UTF-8') ?></li>
                         <?php endif; ?>
                     </ul>
+                    <a href="riwayat.php" class="btn btn-sm btn-outline-success mt-3">Lihat Riwayat Pengeluaran</a>
                 </div>
             <?php endif; ?>
 
@@ -95,9 +97,10 @@ require __DIR__ . '/includes/header.php';
                             <div class="input-group">
                                 <span class="input-group-text">Rp</span>
                                 <input type="number" class="form-control" id="jumlah" name="jumlah"
-                                       placeholder="Contoh: 25000" min="0" step="any"
+                                       placeholder="Contoh: 25000" min="1000" step="any"
                                        value="<?= htmlspecialchars($form['jumlah'], ENT_QUOTES, 'UTF-8') ?>">
                             </div>
+                            <div class="form-text">Jumlah pengeluaran minimal Rp1.000.</div>
                         </div>
 
                         <div class="mb-3">

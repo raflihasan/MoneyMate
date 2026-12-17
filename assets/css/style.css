@@ -79,6 +79,103 @@ main {
     border-radius: 12px;
 }
 
+/* Navigasi utama */
+.app-header .nav-link {
+    color: #374151;
+    border-radius: 8px;
+    padding: 0.5rem 0.85rem;
+}
+
+.app-header .nav-link:hover {
+    color: var(--mm-blue-dark);
+    background-color: var(--mm-blue-soft);
+}
+
+.app-header .nav-link.active {
+    color: var(--mm-blue-dark);
+    background-color: var(--mm-blue-soft);
+}
+
+/* Tabel riwayat */
+.riwayat-table thead th {
+    background-color: var(--mm-blue-soft);
+    color: var(--mm-blue-dark);
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+    border-bottom: 1px solid #dbe4ff;
+    padding: 0.85rem 1rem;
+}
+
+.riwayat-table tbody td {
+    padding: 0.85rem 1rem;
+}
+
+.riwayat-table .catatan-col {
+    max-width: 220px;
+    white-space: normal;
+    word-break: break-word;
+    font-size: 0.925rem;
+}
+
+.kategori-badge {
+    background-color: var(--mm-blue-soft);
+    color: var(--mm-blue-dark);
+    font-weight: 600;
+    white-space: normal;
+    text-align: left;
+}
+
+/* Ikon keadaan kosong */
+.empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background-color: var(--mm-blue-soft);
+    color: var(--mm-blue);
+}
+
+.btn-outline-danger,
+.btn-outline-primary,
+.btn-outline-secondary {
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* Kartu ringkasan pengeluaran */
+.summary-card {
+    border-radius: 16px;
+}
+
+.summary-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #6b7280;
+    margin-bottom: 0.35rem;
+}
+
+.summary-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.35rem;
+    word-break: break-word;
+}
+
+.kategori-progress {
+    height: 8px;
+    border-radius: 999px;
+    background-color: var(--mm-blue-soft);
+}
+
+.kategori-progress .progress-bar {
+    background-color: var(--mm-blue);
+    border-radius: 999px;
+}
+
 @media (max-width: 576px) {
     .card-body {
         padding: 1.25rem !important;
