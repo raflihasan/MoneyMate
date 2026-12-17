@@ -1,7 +1,7 @@
 ## Tampilan Aplikasi
 
 ![Halaman Utama MoneyMate](assets/images/moneymate-home.png.png)
-![Halaman Utama MoneyMate](assets/images/Home2.png)
+![Halaman Utama MoneyMate](assets/images/home2.png)
 
 # MoneyMate
 
