@@ -2,6 +2,11 @@
 
 ![Halaman Utama MoneyMate](assets/images/moneymate-home.png.png)
 ![Halaman Utama MoneyMate](assets/images/home2.png)
+![Halaman Utama MoneyMate](assets/images/test999.png)
+![Halaman Utama MoneyMate](assets/images/test1000.png)
+![Halaman Utama MoneyMate](assets/images/test1001.png)
+![Halaman Utama MoneyMate](assets/images/riwayat.png)
+![Halaman Utama MoneyMate](assets/images/ringkasan.png)
 
 # MoneyMate
 
