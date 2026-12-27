@@ -125,6 +125,19 @@ function kategoriPengeluaran(): array
 }
 
 /**
+ * Mengambil satu isian form sebagai teks yang sudah dipangkas (trim).
+ *
+ * Isian yang bukan nilai skalar (misalnya array dari nama_pengeluaran[]=x)
+ * dianggap kosong. Tanpa ini, PHP mengubah array menjadi teks "Array"
+ * dan data tersebut lolos validasi.
+ */
+function teksIsian(array $input, string $kunci): string
+{
+    $nilai = $input[$kunci] ?? '';
+    return is_scalar($nilai) ? trim((string) $nilai) : '';
+}
+
+/**
  * Validasi input pengeluaran. Dipakai bersama oleh simpan.php (Tambah)
  * dan update.php (Edit) agar aturan validasinya sama persis.
  *
@@ -136,11 +149,11 @@ function validasiPengeluaran(array $input): array
     $kategoriList = kategoriPengeluaran();
 
     $data = [
-        'nama_pengeluaran'    => trim((string) ($input['nama_pengeluaran'] ?? '')),
-        'kategori'            => trim((string) ($input['kategori'] ?? '')),
-        'jumlah'              => trim((string) ($input['jumlah'] ?? '')),
-        'tanggal_pengeluaran' => trim((string) ($input['tanggal_pengeluaran'] ?? '')),
-        'catatan'             => trim((string) ($input['catatan'] ?? '')),
+        'nama_pengeluaran'    => teksIsian($input, 'nama_pengeluaran'),
+        'kategori'            => teksIsian($input, 'kategori'),
+        'jumlah'              => teksIsian($input, 'jumlah'),
+        'tanggal_pengeluaran' => teksIsian($input, 'tanggal_pengeluaran'),
+        'catatan'             => teksIsian($input, 'catatan'),
     ];
 
     $errors = [];
